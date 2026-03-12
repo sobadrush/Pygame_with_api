@@ -39,5 +39,9 @@ while True:
     hint_surface = font_mid.render(api_text, True, (200, 255, 200))
     screen.blit(hint_surface, (50, HEIGHT - 50))
   
+    # 底部提示
+    hint_surface = font_small.render("按下空白鍵重新抓取資料", True, (120, 120, 140))
+    screen.blit(hint_surface, (50, HEIGHT - 50))
+  
   pygame.display.flip()
   clock.tick(60) # 每秒最多執行 60 次 (FPS)
