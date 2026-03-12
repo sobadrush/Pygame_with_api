@@ -2,6 +2,8 @@ import pygame
 import sys
 import requests
 
+from request_for_api import get_joke
+
 pygame.init()
 WIDTH, HEIGHT = 800, 600
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
@@ -20,6 +22,21 @@ while True:
     if event.type == pygame.QUIT:
       pygame.quit()
       sys.exit()
+  
+    # 畫面渲染
+    screen.fill((20, 20, 35))  # 深藍灰背景
+
+    # 標題文字
+    title_surface = font_big.render("API Data Viewer", True, (100, 200, 255))
+    screen.blit(title_surface, (50, 40))
+
+    # 分隔線
+    pygame.draw.line(screen, (60, 60, 80), (50, 100), (750, 100), 2)
+  
+    # API 回傳的資料文字
+    api_text = get_joke()
+    print(f"api_text = {api_text}")
+
   
   pygame.display.flip()
   clock.tick(60) # 每秒最多執行 60 次 (FPS)
