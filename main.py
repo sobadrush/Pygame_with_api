@@ -15,14 +15,22 @@ font_big = pygame.font.SysFont(None, 48)    # 大標題
 font_mid = pygame.font.SysFont(None, 32)    # 中等文字
 font_small = pygame.font.SysFont(None, 24)  # 小字說明
 
+# 進入迴圈前先抓一次 API 資料，否則會太快速訪問 API 造成伺服器拒絕服務
+api_text = get_joke()
+
 while True:
   
   for event in pygame.event.get():
-    print(f"event = {event}")
+    # print(f"event = {event}")
     if event.type == pygame.QUIT:
       pygame.quit()
       sys.exit()
-  
+
+    # 偵測按鍵：按下空白鍵就重新抓一則笑話
+    if event.type == pygame.KEYDOWN:
+      if event.key == pygame.K_SPACE:
+        api_text = get_joke()
+        
     # 畫面渲染
     screen.fill((20, 20, 35))  # 深藍灰背景
 
@@ -34,7 +42,6 @@ while True:
     pygame.draw.line(screen, (60, 60, 80), (50, 100), (750, 100), 2)
   
     # API 回傳的資料文字
-    api_text = get_joke()
     # print(f"api_text = {api_text}")
     hint_surface = font_mid.render(api_text, True, (200, 255, 200))
     screen.blit(hint_surface, (50, HEIGHT - 50))
