@@ -1,0 +1,37 @@
+# VS Code
+.vscode/
+.history/
+*.code-workspace
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.log
+*.pot
+*.mo
+*.sqlite3
+*.db
+*.DS_Store
+*.swp
+*.bak
+*.tmp
+*.env
+.env/
+.venv/
+venv/
+venv01/
+pip-wheel-metadata/
+site/
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
