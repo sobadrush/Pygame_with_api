@@ -10,10 +10,11 @@ screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("我的 API 數據面板")
 clock = pygame.time.Clock()
 
-# 建立字體工廠（None = 使用系統預設字體）
-font_big = pygame.font.SysFont(None, 48)    # 大標題
-font_mid = pygame.font.SysFont(None, 32)    # 中等文字
-font_small = pygame.font.SysFont(None, 24)  # 小字說明
+# 載入支援中文的字型（STHeiti 為 macOS 內建 CJK 字型）
+_CHINESE_FONT = "/System/Library/Fonts/STHeiti Medium.ttc"
+font_big = pygame.font.Font(_CHINESE_FONT, 48)    # 大標題
+font_mid = pygame.font.Font(_CHINESE_FONT, 32)    # 中等文字
+font_small = pygame.font.Font(_CHINESE_FONT, 24)  # 小字說明
 
 # 進入迴圈前先抓一次 API 資料，否則會太快速訪問 API 造成伺服器拒絕服務
 api_text = get_joke()
@@ -44,7 +45,7 @@ while True:
     # API 回傳的資料文字
     # print(f"api_text = {api_text}")
     hint_surface = font_mid.render(api_text, True, (200, 255, 200))
-    screen.blit(hint_surface, (50, HEIGHT - 50))
+    screen.blit(hint_surface, (50, HEIGHT - 150))
   
     # 底部提示
     hint_surface = font_small.render("按下空白鍵重新抓取資料", True, (120, 120, 140))
