@@ -35,8 +35,9 @@ while True:
   
     # API 回傳的資料文字
     api_text = get_joke()
-    print(f"api_text = {api_text}")
-
+    # print(f"api_text = {api_text}")
+    hint_surface = font_mid.render(api_text, True, (200, 255, 200))
+    screen.blit(hint_surface, (50, HEIGHT - 50))
   
   pygame.display.flip()
   clock.tick(60) # 每秒最多執行 60 次 (FPS)
