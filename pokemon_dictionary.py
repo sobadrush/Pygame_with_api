@@ -2,7 +2,7 @@ import pygame
 import sys, time
 import requests
 import io
-
+import random
 
 """
   從指定 URL 抓取外部 API 資料
@@ -67,6 +67,10 @@ while True:
             pygame.quit()
             sys.exit()
 
+        # 偵測按鍵：按下空白鍵就重新抓一則笑話（載入中則忽略）
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_SPACE:
+                api_resp = fetchExternalApi(f"https://pokeapi.co/api/v2/pokemon/{random.randint(1, 151)}") # 
 
     # 畫面渲染
     screen.fill((20, 20, 35))  # 深藍灰背景
