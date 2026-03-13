@@ -1,6 +1,7 @@
 import pygame
 import sys, time
 import requests
+import io
 
 
 """
@@ -30,6 +31,16 @@ def fetchExternalApi(_url):
     print(f"\033[31m執行時間：{(end_time - start_time):.3f} 秒\033[0m")  # 紅色顯示
 
 
+"""
+  從圖片 URL 抓取圖片並轉換為 Pygame Surface  
+"""
+def transformImageToSurface(image_url):
+    response = requests.get(image_url)
+    image_bytes = response.content
+    image_file = io.BytesIO(image_bytes)
+    image_surface = pygame.image.load(image_file)  # 只傳入檔案物件
+    image_surface = pygame.transform.scale(image_surface, (500, 500))  # 調整大小
+    return image_surface
 
 pygame.init()
 WIDTH, HEIGHT = 800, 600
@@ -71,6 +82,9 @@ while True:
     screen.blit(name_surface, (50, 120))
     screen.blit(height_surface, (50, 160))
     screen.blit(weight_surface, (50, 200))
+
+    pokemon_image = transformImageToSurface(api_resp['sprites']['front_default'])
+    screen.blit(pokemon_image, (200, 200))  # 顯示圖片
 
     # 分隔線
     pygame.draw.line(screen, (60, 60, 80), (50, 100), (750, 100), 2)
